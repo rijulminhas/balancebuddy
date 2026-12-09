@@ -3,6 +3,7 @@ import { TestimonialsSection } from "./TestimonialsSection";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { InstallAppButton } from "@/components/shared/install-app-button";
 import {
   ArrowRight,
   Receipt,
@@ -133,30 +134,30 @@ export default async function LandingPage() {
 
       {/* ── Navigation ─────────────────────────────────────────────────── */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <div className="flex items-center gap-2 font-semibold">
-            <div className="relative h-45 w-45 shrink-0 overflow-hidden">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4">
+          <div className="flex min-w-0 shrink items-center gap-2 font-semibold">
+            <div className="relative h-14 w-32 shrink-0 overflow-hidden min-[400px]:w-40 sm:w-44 lg:w-48">
               <Image
                  src="/images/balancebuddylogo.png"
                 alt="BalanceBuddy Logo"
                 fill
-                sizes="180px"
-                className="object-contain"
+                sizes="(min-width: 1024px) 192px, (min-width: 640px) 176px, 160px"
+                className="object-cover"
                 priority
               />
             </div>
             {/* <span className="text-sm font-semibold">BalanceBuddy</span> */}
           </div>
-          <nav className="hidden items-center gap-6 text-sm text-muted-foreground sm:flex">
+          <nav className="hidden items-center gap-4 text-[13px] text-muted-foreground lg:flex xl:gap-6 xl:text-sm">
             <a href="#modules" className="hover:text-foreground transition-colors">Modules</a>
             <a href="#invite" className="hover:text-foreground transition-colors">Invite</a>
             <a href="#expenses" className="hover:text-foreground transition-colors">Expenses</a>
             <a href="#chores" className="hover:text-foreground transition-colors">Chores</a>
             <a href="#chat" className="hover:text-foreground transition-colors">Chat</a>
             <a href="#personal-finance" className="hover:text-foreground transition-colors">Personal Finance</a>
-            <a href="#pwa" className="hover:text-foreground transition-colors">Install App</a>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <InstallAppButton variant="header" />
             {session ? (
               <Link
                 href="/dashboard"
@@ -173,17 +174,17 @@ export default async function LandingPage() {
                     {session.user.name?.[0]?.toUpperCase() ?? "?"}
                   </div>
                 )}
-                <div className="hidden sm:block text-left">
-                  <p className="text-xs font-semibold leading-none">{session.user.name}</p>
-                  <p className="text-[10px] text-muted-foreground leading-none mt-0.5">{session.user.email}</p>
+                <div className="hidden max-w-[10rem] text-left md:block">
+                  <p className="truncate text-xs font-semibold leading-none">{session.user.name}</p>
+                  <p className="truncate text-[10px] text-muted-foreground leading-none mt-0.5">{session.user.email}</p>
                 </div>
               </Link>
             ) : (
               <>
-                <Button variant="ghost" size="sm" asChild>
+                <Button variant="ghost" size="sm" className="hidden min-[400px]:inline-flex" asChild>
                   <Link href="/login">Sign in</Link>
                 </Button>
-                <Button size="sm" asChild>
+                <Button size="sm" className="px-3 text-xs sm:text-sm" asChild>
                   <Link href="/register">Get started</Link>
                 </Button>
               </>
@@ -1084,6 +1085,35 @@ export default async function LandingPage() {
                 <Icon className="h-3.5 w-3.5 text-primary" /> {text}
               </div>
             ))}
+          </div>
+
+          {/* How the Install App button works */}
+          <div className="mx-auto mb-10 max-w-3xl rounded-2xl border bg-card p-6 shadow-sm">
+            <div className="mb-4 flex items-center gap-2 text-sm font-semibold">
+              <Download className="h-4 w-4 text-primary" /> How the &quot;Install App&quot; button works
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {[
+                { n: "1", t: "Click Install App", d: "Use the button in the top header, or the one right here." },
+                { n: "2", t: "Confirm the prompt", d: 'Your browser shows an install dialog — tap "Install".' },
+                { n: "3", t: "Open from your device", d: "BalanceBuddy appears on your home screen or desktop and opens like a native app." },
+              ].map(({ n, t, d }) => (
+                <div key={n} className="flex gap-3">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{n}</div>
+                  <div>
+                    <div className="text-xs font-semibold">{t}</div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">{d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+              <span className="font-semibold text-foreground">Note: </span>
+              One-click install works in Chrome, Edge and Samsung Internet. On iPhone/iPad (Safari), or if no prompt appears, the button brings you to the manual steps below. Once installed, the button hides itself.
+            </p>
+            <div className="mt-4 flex justify-center">
+              <InstallAppButton variant="hero" />
+            </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">

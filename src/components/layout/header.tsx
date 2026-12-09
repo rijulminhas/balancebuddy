@@ -22,6 +22,7 @@ import {
 import Link from "next/link";
 import { NotificationBell } from "@/components/shared/notification-bell";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { InstallAppButton, InstallAppMenuItem } from "@/components/shared/install-app-button";
 
 interface HeaderProps {
   session: Session;
@@ -83,6 +84,7 @@ export function Header({ session, onMenuClick }: HeaderProps) {
         >
           <RefreshCw className="h-4 w-4" />
         </Button>
+        <InstallAppButton className="hidden rounded-xl sm:inline-flex" />
         <ThemeToggle />
         <NotificationBell />
 
@@ -119,6 +121,7 @@ export function Header({ session, onMenuClick }: HeaderProps) {
                 <MessageSquarePlus className="mr-2 h-4 w-4" />Give Feedback
               </Link>
             </DropdownMenuItem>
+            <InstallAppMenuItem className="sm:hidden" />
             <DropdownMenuSeparator />
             <DropdownMenuItem
               className="rounded-lg font-semibold text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
