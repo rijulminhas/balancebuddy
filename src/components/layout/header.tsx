@@ -42,9 +42,9 @@ export function Header({ session, onMenuClick }: HeaderProps) {
   const user = clientSession?.user ?? session.user;
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-sidebar-border bg-sidebar px-4 sm:px-6 shrink-0">
+    <header className="flex h-16 items-center justify-between gap-1 border-b border-sidebar-border bg-sidebar px-3 sm:px-6 shrink-0">
       {/* Left — hamburger (mobile) + Personal Finance switcher (desktop) */}
-      <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-3">
         <button
           onClick={onMenuClick}
           className="flex md:hidden items-center justify-center rounded-xl p-2 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
@@ -58,12 +58,12 @@ export function Header({ session, onMenuClick }: HeaderProps) {
             <TooltipTrigger asChild>
               <Link
                 href="/personal-finance"
-                className="flex items-center gap-2 rounded-xl border border-sidebar-border bg-sidebar-accent/60 px-3 py-1.5 text-sm font-semibold text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-150 group"
+                className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-sidebar-border bg-sidebar-accent/60 px-2.5 sm:px-3 py-1.5 text-sm font-semibold text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-150 group"
               >
                 <Wallet className="h-4 w-4 text-primary" />
                 <span className="hidden sm:inline">Personal Expense</span>
                 <span className="sm:hidden">Personal</span>
-                <ArrowLeftRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <ArrowLeftRight className="hidden sm:block h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
               </Link>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="font-semibold">
@@ -74,23 +74,23 @@ export function Header({ session, onMenuClick }: HeaderProps) {
       </div>
 
       {/* Right */}
-      <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
         <Button
           variant="ghost"
           size="icon"
           onClick={() => window.location.reload()}
-          className="rounded-xl h-9 w-9 sm:h-13 sm:w-13 text-muted-foreground hover:text-foreground hover:bg-accent"
+          className="hidden sm:inline-flex rounded-xl h-13 w-13 text-muted-foreground hover:text-foreground hover:bg-accent"
           aria-label="Refresh page"
         >
           <RefreshCw className="h-4 w-4" />
         </Button>
-        <InstallAppButton className="rounded-xl px-2.5 sm:px-3" />
+        <InstallAppButton className="h-9 w-9 rounded-xl p-0 sm:h-8 sm:w-auto sm:px-3" />
         <ThemeToggle />
         <NotificationBell />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-2.5 rounded-xl border border-sidebar-border bg-sidebar-accent/50 px-2.5 py-1.5 hover:bg-sidebar-accent transition-colors">
+            <button className="flex items-center gap-2.5 rounded-xl border border-sidebar-border bg-sidebar-accent/50 px-2 sm:px-2.5 py-1.5 hover:bg-sidebar-accent transition-colors">
               <Avatar className="h-6 w-6">
                 <AvatarImage src={user.image ?? undefined} alt={user.name ?? "User"} />
                 <AvatarFallback className="bg-primary text-primary-foreground text-[10px] font-bold">

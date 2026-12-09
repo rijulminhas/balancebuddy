@@ -12,7 +12,7 @@ export function ThemeToggle() {
   useEffect(() => setMounted(true), []);
 
   if (!mounted) {
-    return <div className="h-13 w-13 rounded-xl" aria-hidden />;
+    return <div className="h-9 w-9 sm:h-13 sm:w-13 rounded-xl" aria-hidden />;
   }
 
   return (
@@ -20,7 +20,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="rounded-xl h-13 w-13 text-muted-foreground hover:text-foreground hover:bg-accent"
+      className="rounded-xl h-9 w-9 sm:h-13 sm:w-13 text-muted-foreground hover:text-foreground hover:bg-accent"
       aria-label="Toggle theme"
     >
       {resolvedTheme === "dark" ? (
