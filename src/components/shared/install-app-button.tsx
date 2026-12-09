@@ -4,8 +4,6 @@ import { useState } from "react";
 import { Check, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
 import { usePwaInstall } from "@/store/pwa-install";
 
 /**
@@ -79,22 +77,5 @@ export function InstallAppButton({ variant = "header", className }: InstallAppBu
       <Download className={isHero ? "mr-2 h-4 w-4" : "h-4 w-4 sm:mr-1.5"} />
       <span className={isHero ? "" : "hidden sm:inline"}>Install App</span>
     </Button>
-  );
-}
-
-/** Same action as a dropdown-menu row (used on small screens in the app header). */
-export function InstallAppMenuItem({ className }: { className?: string }) {
-  const { isInstalled, busy, install } = useInstallApp();
-  if (isInstalled) return null;
-
-  return (
-    <DropdownMenuItem
-      disabled={busy}
-      onSelect={() => void install()}
-      className={cn("rounded-lg font-medium cursor-pointer", className)}
-    >
-      <Download className="mr-2 h-4 w-4" />
-      Install App
-    </DropdownMenuItem>
   );
 }
